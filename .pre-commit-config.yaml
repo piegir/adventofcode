@@ -1,0 +1,22 @@
+repos:
+  -   repo: https://github.com/pre-commit/pre-commit-hooks
+      rev: v4.5.0
+      hooks:
+        - id: check-xml
+        - id: check-yaml
+        - id: check-json
+        - id: end-of-file-fixer
+        - id: fix-byte-order-marker
+        - id: trailing-whitespace
+
+  -   repo: https://github.com/google/yapf
+      rev: v0.40.2
+      hooks:
+        - id: yapf
+          args: [-i]
+
+  -   repo: https://github.com/executablebooks/mdformat
+      rev: 0.7.17
+      hooks:
+        - id: mdformat
+          args: [--fix]
