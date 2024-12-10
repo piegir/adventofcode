@@ -46,6 +46,6 @@ def compute_checksum(disk_map):
 
 
 file_map = generate_disk_map(raw_data)
-edited_map = move_blocks(file_map)
-result = compute_checksum(edited_map)
+final_map = move_blocks(file_map)
+result = compute_checksum(final_map)
 print(result)

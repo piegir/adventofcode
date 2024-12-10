@@ -87,6 +87,6 @@ def compute_checksum(disk_map):
 
 file_map = generate_disk_map(raw_data)
 final_blocks = move_blocks(file_map)
-edited_map = [char for block in final_blocks.values() for char in block]
-result = compute_checksum(edited_map)
+final_map = [char for block in final_blocks.values() for char in block]
+result = compute_checksum(final_map)
 print(result)
