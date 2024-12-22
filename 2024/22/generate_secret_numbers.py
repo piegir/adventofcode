@@ -1,4 +1,5 @@
 from data import secret_numbers
+import pickle
 
 
 def mix_value(secret_number, value):
@@ -36,9 +37,16 @@ def evolve_number(number):
 
 total_sum = 0
 number_of_price_changes = 2000
+all_secret_numbers = []
 for starting_number in secret_numbers:
+    evolving_numbers = [starting_number]
     current_number = starting_number
     for _ in range(number_of_price_changes):
         current_number = evolve_number(current_number)
+        evolving_numbers.append(current_number)
+    all_secret_numbers.append(evolving_numbers)
     total_sum += current_number
+
+with open(f"all_{number_of_price_changes}_secret_numbers.txt", "wb") as fp:
+    pickle.dump(all_secret_numbers, fp)
 print(total_sum)
