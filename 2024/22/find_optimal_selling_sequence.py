@@ -4,6 +4,7 @@ from itertools import product
 from time import time
 
 
+# from https://stackoverflow.com/a/20689091
 def find_subsequence(seq, subseq):
     target = np.dot(subseq, subseq)
     candidates = np.where(np.correlate(seq, subseq, mode='valid') == target)[0]
