@@ -18,7 +18,7 @@ for limits in ranges:
             continue
         even_range = [
             max(int(lower_bound), 10**(even_digits - 1)),
-            min(int(upper_bound), 10**(even_digits) - 1)
+            min(int(upper_bound), 10**even_digits - 1)
         ]
         even_range_str = [str(even_range[0]), str(even_range[1])]
         lower_range_str = even_range_str[0]

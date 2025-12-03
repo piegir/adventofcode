@@ -27,7 +27,7 @@ for limits in ranges:
 
         range_n_digits = [
             max(int(lower_bound), 10**(n_digits - 1)),
-            min(int(upper_bound), 10**(n_digits) - 1)
+            min(int(upper_bound), 10**n_digits - 1)
         ]
         range_lower_bound_str = str(range_n_digits[0])
         range_upper_bound_str = str(range_n_digits[1])
@@ -37,9 +37,10 @@ for limits in ranges:
             for pattern in range(int(sub_digits_lower_bound),
                                  int(sub_digits_upper_bound) + 1):
                 potential_id = int(str(pattern) * int(n_digits / sub_digits))
-                if potential_id >= range_n_digits[
-                        0] and potential_id <= range_n_digits[1]:
-                    invalid_ids.append(potential_id)
+                if potential_id < range_n_digits[
+                        0] or potential_id > range_n_digits[1]:
+                    continue
+                invalid_ids.append(potential_id)
 
 invalid_ids = unique(invalid_ids)
 print(sum(invalid_ids))
