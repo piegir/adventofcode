@@ -3,3 +3,4 @@ pre_commit==4.0.1
 opencv-python==4.10.0.84
 networkx~=3.4.2
 matplotlib==3.10.7
+scipy==1.17.0rc1
