@@ -1,6 +1,6 @@
 # Advent of Code
 
-Python implementation of solutions of [adventofcode.com](adventofcode.com) problems since 2024.
+Python implementation of solutions of [adventofcode.com](https://adventofcode.com/) problems since 2024.
 
 ## 2024
 
