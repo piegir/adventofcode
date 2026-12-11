@@ -1,5 +1,6 @@
+from collections import deque
 from collections.abc import Callable
-from itertools import product
+from copy import deepcopy
 
 
 class Microwave:
@@ -8,10 +9,16 @@ class Microwave:
         self.value = 0
 
     def append(self, val):
-        self.value = 10 * self.value + val
+        new_value = 10 * self.value + val
+        if new_value > 9999:
+            return
+        self.value = new_value
 
     def multiply(self, val):
-        self.value *= val
+        new_value = self.value * val
+        if new_value > 9999:
+            return
+        self.value = new_value
 
     def divide(self, val):
         self.value = int(self.value / val)
@@ -24,7 +31,10 @@ class Microwave:
         self.value = int("".join(list_values))
 
     def octal(self):
-        self.value = int(oct(self.value)[2:])
+        new_value = int(oct(self.value)[2:])
+        if new_value > 9999:
+            return
+        self.value = new_value
 
     def backspace(self):
         self.value = int(self.value / 10)
@@ -37,7 +47,6 @@ def get_function_from_instruction(instruction: str):
 
         def append(m: Microwave) -> None:
             m.append(append_value)
-            return
 
         return append
     if instruction_content[0] == "*":
@@ -45,7 +54,6 @@ def get_function_from_instruction(instruction: str):
 
         def multiply(m: Microwave) -> None:
             m.multiply(multiply_value)
-            return
 
         return multiply
     if instruction_content[0] == "/":
@@ -53,7 +61,6 @@ def get_function_from_instruction(instruction: str):
 
         def divide(m: Microwave) -> None:
             m.divide(divide_value)
-            return
 
         return divide
     if instruction_content[1:3] == "->":
@@ -62,27 +69,50 @@ def get_function_from_instruction(instruction: str):
 
         def replace(m: Microwave) -> None:
             m.replace(replace_val1, replace_val2)
-            return
 
         return replace
     if instruction_content == "oct":
 
         def octal(m: Microwave) -> None:
             m.octal()
-            return
 
         return octal
     if instruction_content == "bksp":
 
         def backspace(m: Microwave) -> None:
             m.backspace()
-            return
 
         return backspace
 
 
-def skip(m: Microwave):
-    return
+class Combo:
+
+    def __init__(self, m: Microwave, b: list[Callable]):
+        self.microwave = m
+        self.buttons = b
+
+
+def find_numbers_bfs(allowed_instructions: list[Callable], max_depth=None):
+    combos_to_explore: deque[Combo] = deque()
+    numbers_found = [0]
+    combos_to_explore.append(Combo(m=Microwave(), b=[]))
+    while combos_to_explore:
+        starting_combo = combos_to_explore.popleft()
+        for instruction in allowed_instructions:
+            current_combo = deepcopy(starting_combo)
+            current_microwave = current_combo.microwave
+            instruction(current_microwave)
+            new_number = current_microwave.value
+            if new_number in numbers_found:
+                continue
+            numbers_found.append(new_number)
+            current_combo.buttons.append(instruction)
+            if max_depth is not None and len(
+                    current_combo.buttons) == max_depth:
+                continue
+            combos_to_explore.append(current_combo)
+
+    return numbers_found
 
 
 def main():
@@ -93,20 +123,18 @@ def main():
     allowed_instructions: list[Callable] = []
     for instruction in allowed_instructions_str:
         allowed_instructions.append(get_function_from_instruction(instruction))
-    allowed_instructions.append(skip)
     print(
         f"Allowed instructions: {[allowed_instruction.__name__ for allowed_instruction in allowed_instructions]}"
     )
 
-    numbers_obtained = set()
-    all_3_button_presses = list(product(allowed_instructions, repeat=3))
-    for button_combo in all_3_button_presses:
-        microwave = Microwave()
-        for function in button_combo:
-            function(microwave)
-        numbers_obtained.add(microwave.value)
+    numbers_obtained_max_3 = find_numbers_bfs(allowed_instructions,
+                                              max_depth=3)
+    print(
+        f"Sum of numbers for 3 button presses: {sum(numbers_obtained_max_3)}")
 
-    print(f"Sum of number: {sum(numbers_obtained)}")
+    numbers_obtained_all = find_numbers_bfs(allowed_instructions)
+    print(
+        f"Sum of numbers for any button presses: {sum(numbers_obtained_all)}")
 
 
 if __name__ == "__main__":
